@@ -1,0 +1,478 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-subtle: #f3f1ed;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-ink-soft: #78716c;
+  --color-hairline: #e7e4de;
+  --color-rose-accent: #9f1239;
+  --color-rose-hover: #881337;
+  --color-rose-tint: #fff1f2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Compositor-only Ken Burns motion for photographs */
+@keyframes ken-burns-slow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ken-burns-alt {
+  0% {
+    transform: scale(1.04) translate3d(-1%, 0.5%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(1.2%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1%, 0.5%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-slow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ken-burns-alt {
+  animation: ken-burns-alt 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Gentle candle flame flicker */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-1deg);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scale(0.95, 1.07) rotate(1.5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(1.04, 0.96) rotate(-0.8deg);
+    opacity: 0.92;
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.8s ease-in-out infinite;
+}
+
+/* Smoke rise after blowing out candle */
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(6px, -42px, 0) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-smoke {
+  animation: smoke-rise 2.4s ease-out forwards;
+}
+
+/* Crossfade slide entrance */
+@keyframes slide-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Modal entrance */
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-appear 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Romantic floating Polaroid memory appear -> hold -> fade out */
+@keyframes memory-float-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.9) rotate(var(--tilt, -3deg));
+  }
+  16% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--tilt, -3deg));
+  }
+  72% {
+    opacity: 0.96;
+    transform: translate3d(0, -14px, 0) scale(1.01) rotate(calc(var(--tilt, -3deg) + 1.5deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(1.04) rotate(calc(var(--tilt, -3deg) + 2.5deg));
+  }
+}
+
+.animate-memory-float {
+  animation: memory-float-fade 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Motion 2: Soft zoom-in & gentle focus reveal */
+@keyframes memory-zoom-fade {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.84) rotate(var(--tilt, -3deg));
+  }
+  18% {
+    opacity: 0.97;
+    filter: blur(0px);
+    transform: scale(1) rotate(var(--tilt, -3deg));
+  }
+  74% {
+    opacity: 0.97;
+    filter: blur(0px);
+    transform: scale(1.045) rotate(calc(var(--tilt, -3deg) - 1.2deg));
+  }
+  100% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(1.1) rotate(calc(var(--tilt, -3deg) - 2deg));
+  }
+}
+
+.animate-memory-zoom {
+  animation: memory-zoom-fade 5.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+/* Motion 3: Graceful horizontal breeze glide */
+@keyframes memory-drift-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, -28px), 10px, 0) scale(0.92) rotate(calc(var(--tilt, -3deg) - 4deg));
+  }
+  20% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--tilt, -3deg));
+  }
+  75% {
+    opacity: 0.96;
+    transform: translate3d(calc(var(--drift-x, -28px) * -0.4), -12px, 0) scale(1.02) rotate(calc(var(--tilt, -3deg) + 2deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift-x, -28px) * -0.9), -24px, 0) scale(0.96) rotate(calc(var(--tilt, -3deg) + 4deg));
+  }
+}
+
+.animate-memory-drift {
+  animation: memory-drift-fade 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Motion 4: Instant Polaroid develop effect */
+@keyframes memory-develop-fade {
+  0% {
+    opacity: 0;
+    filter: brightness(1.55) contrast(0.75) saturate(0.25);
+    transform: translate3d(0, 12px, 0) scale(0.95) rotate(var(--tilt, 3deg));
+  }
+  18% {
+    opacity: 0.96;
+    filter: brightness(1.25) contrast(0.88) saturate(0.65);
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--tilt, 3deg));
+  }
+  42% {
+    opacity: 0.98;
+    filter: brightness(1) contrast(1) saturate(1);
+    transform: translate3d(0, -6px, 0) scale(1.01) rotate(var(--tilt, 3deg));
+  }
+  76% {
+    opacity: 0.96;
+    filter: brightness(1) contrast(1) saturate(1);
+    transform: translate3d(0, -14px, 0) scale(1.02) rotate(calc(var(--tilt, 3deg) - 1deg));
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(1.12) blur(2px);
+    transform: translate3d(0, -26px, 0) scale(1.05) rotate(calc(var(--tilt, 3deg) - 2deg));
+  }
+}
+
+.animate-memory-develop {
+  animation: memory-develop-fade 5.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+/* Subtle analog 35mm film grain overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.26;
+}
+
+/* Subtle warm analog light leak */
+.light-leak-overlay {
+  background:
+    radial-gradient(ellipse 65% 80% at 8% 15%, rgba(251, 146, 60, 0.36), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 94% 88%, rgba(244, 63, 94, 0.26), transparent 60%);
+  mix-blend-mode: screen;
+}
+
+/* Soft iridescent rainbow prism flare */
+@keyframes prism-breathe {
+  0%, 100% {
+    opacity: 0.62;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+  }
+}
+
+.photo-prism-overlay {
+  background:
+    linear-gradient(
+      128deg,
+      rgba(255, 118, 165, 0.26) 0%,
+      rgba(255, 210, 125, 0.24) 24%,
+      rgba(162, 240, 216, 0.18) 46%,
+      rgba(147, 197, 253, 0.22) 66%,
+      rgba(232, 168, 255, 0.2) 84%,
+      transparent 100%
+    );
+  mix-blend-mode: screen;
+  animation: prism-breathe 7.5s ease-in-out infinite;
+}
+
+/* Warm diagonal golden sunbeams */
+@keyframes sunbeam-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+.photo-sunbeams-overlay {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(254, 240, 138, 0.34) 0%,
+      transparent 22%,
+      rgba(253, 186, 116, 0.24) 36%,
+      transparent 52%,
+      rgba(254, 243, 199, 0.22) 66%,
+      transparent 82%
+    );
+  mix-blend-mode: screen;
+  animation: sunbeam-pulse 8.5s ease-in-out infinite;
+}
+
+/* Soft rose-gold bokeh halo corners */
+.photo-heartglow-overlay {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(251, 113, 133, 0.34), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(253, 164, 175, 0.28), transparent 32%),
+    radial-gradient(circle at 16% 86%, rgba(253, 230, 138, 0.26), transparent 30%),
+    radial-gradient(circle at 84% 82%, rgba(244, 63, 94, 0.3), transparent 36%);
+  mix-blend-mode: screen;
+}
+
+/* Delicate twinkling sparkle glints */
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.15) rotate(22deg);
+  }
+}
+
+.animate-sparkle-twinkle {
+  animation: sparkle-twinkle var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Poetic falling rain streaks across glass */
+@keyframes rain-slide {
+  from {
+    transform: translate3d(0, -18%, 0);
+  }
+  to {
+    transform: translate3d(-4%, 18%, 0);
+  }
+}
+
+.photo-rain-overlay {
+  background-image:
+    repeating-linear-gradient(
+      104deg,
+      transparent 0px,
+      transparent 18px,
+      rgba(255, 255, 255, 0.26) 19px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      106deg,
+      transparent 0px,
+      transparent 34px,
+      rgba(224, 242, 254, 0.22) 35px,
+      transparent 36px
+    );
+  opacity: 0.55;
+  animation: rain-slide 1.8s linear infinite;
+}
+
+/* Gentle drifting snow dust */
+@keyframes snow-drift {
+  from {
+    background-position: 0 0, 24px -18px;
+  }
+  to {
+    background-position: 18px 180px, -10px 140px;
+  }
+}
+
+.photo-snow-overlay {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.5px, transparent 2.4px),
+    radial-gradient(circle, rgba(255, 245, 245, 0.72) 1px, transparent 2px);
+  background-size: 92px 92px, 64px 64px;
+  opacity: 0.82;
+  animation: snow-drift 6.5s linear infinite;
+}
+
+/* Refined custom range input */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #faf9f7;
+  border: 2px solid #9f1239;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #faf9f7;
+  border: 2px solid #9f1239;
+  cursor: pointer;
+}
+
+/* Light theme slider */
+input[type="range"].light-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #d6d3cd;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].light-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #9f1239;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-ken-burns-alt,
+  .animate-flame,
+  .animate-smoke,
+  .animate-slide-in,
+  .animate-modal-in,
+  .animate-memory-float,
+  .animate-memory-zoom,
+  .animate-memory-drift,
+  .animate-memory-develop,
+  .photo-prism-overlay,
+  .photo-sunbeams-overlay,
+  .animate-sparkle-twinkle,
+  .photo-rain-overlay,
+  .photo-snow-overlay {
+    animation: none !important;
+  }
+}

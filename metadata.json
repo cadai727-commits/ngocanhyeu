@@ -1,0 +1,6 @@
+{
+  "name": "Ngày Của Em — Chúc Mừng Sinh Nhật",
+  "description": "Trang web chúc mừng sinh nhật lãng mạn với album ảnh kỷ niệm, lời chúc yêu thương và hiệu ứng ảnh nghệ thuật.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

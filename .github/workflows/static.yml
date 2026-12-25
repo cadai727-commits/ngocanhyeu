@@ -23,9 +23,10 @@ jobs:
         with:
           node-version: "22"
       - run: npm install --legacy-peer-deps
-      - env:
-          VITE_BASE_PATH: /ngocanhyeu/
-        run: npm run build
+      - name: Build with Vite
+        run: |
+          npm run build -- --base=/ngocanhyeu/
+          node -e "const fs=require('fs'),p='/ngocanhyeu';for(const f of fs.readdirSync('dist/assets').filter(x=>x.endsWith('.js'))){const fp='dist/assets/'+f;const s=fs.readFileSync(fp,'utf8');const o=s.replace(/([\`\"'])\/assets\/aistudio\/(?=[a-zA-Z0-9_-])/g,'\$1'+p+'/assets/aistudio/');if(o!==s)fs.writeFileSync(fp,o);}"
       - run: touch dist/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
